@@ -14,8 +14,8 @@ data "aws_subnets" "default" {
 }
 
 resource "aws_security_group" "sg_ssh" {
-  name        = "encontro8-sg-ssh"
-  description = "Permitir acesso SSH"
+  name        = "juliana-sg-ssh"
+  description = "acesso SSH"
   vpc_id      = data.aws_vpc.default.id
 
   ingress {
@@ -36,7 +36,7 @@ resource "aws_security_group" "sg_ssh" {
 resource "aws_instance" "vm_micro" {
   ami                    = var.ami
   instance_type          = var.instance_type
-  subnet_id              = element(data.aws_subnets.default.ids, 0)
+  subnet_id              = data.aws_subnets.default.ids[0]
   key_name               = var.key_name
   vpc_security_group_ids = [aws_security_group.sg_ssh.id]
 
